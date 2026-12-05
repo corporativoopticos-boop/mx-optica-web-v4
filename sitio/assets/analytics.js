@@ -20,9 +20,10 @@
     if (!a) return;
     track('whatsapp_click', { link_location: placement(a), page_type: document.body.dataset.pageType || slug(location.pathname.split('/').filter(Boolean)[0] || 'inicio') });
   }, true);
-  const form = document.getElementById('cotizador-form');
-  if (form) form.addEventListener('submit', function(){
-    const val = (id) => { const el = document.getElementById(id); return el ? slug(el.value) : 'sin_especificar'; };
-    track('cotizacion_solicitud', { tipo_lente: val('tipo-lente'), tratamiento: val('tratamiento'), sucursal: val('sucursal') });
+  document.addEventListener('mx:quote-whatsapp', function(){
+    const pressed = (group) => Array.from(document.querySelectorAll('#mxQuote [data-group="'+group+'"][aria-pressed="true"]'), el => slug(el.dataset.value));
+    const tratamiento = pressed('treatment').sort().join('+') || 'sin_especificar';
+    track('whatsapp_click', { link_location: 'cotizador_mensaje', page_type: document.body.dataset.pageType || 'inicio' });
+    track('cotizacion_solicitud', { tipo_lente: pressed('type')[0] || 'sin_especificar', tratamiento, sucursal: pressed('branch')[0] || 'sin_especificar' });
   });
 })();
