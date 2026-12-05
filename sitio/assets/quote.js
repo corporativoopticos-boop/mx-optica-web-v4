@@ -48,7 +48,7 @@ $('review').addEventListener('click',()=>{
  $('details').replaceChildren();
  for(const [k,v] of [['Servicio',state.service],['Lente',state.type],['Tratamientos',state.treatment.join(' · ')],['Receta',({yes:'Tengo receta',help:'Necesito orientación'})[state.recipe]||'Por confirmar']])addRow(k,v);
  if(state.recipe==='yes'){for(const [eye,name] of [['od','Ojo derecho'],['oi','Ojo izquierdo']]){const v=choices.filter(([k])=>k!=='adicion'||['Bifocal','Progresivo'].includes(state.type)).map(([k,l])=>[l,$(eye+'-'+k).value.trim()]).filter(x=>x[1]);if(v.length)addRow(name,v.map(x=>x.join(' ')).join(' · '));}}
- addRow('Sucursal',branchLabels[state.branch]);$('rxWhatsAppHint').hidden=state.recipe!=='yes';$('error').hidden=true;$('summary').hidden=false;$('summary').focus();
+ addRow('Sucursal',branchLabels[state.branch]);$('error').hidden=true;$('summary').hidden=false;$('summary').focus();
 });
 $('whatsapp').addEventListener('click',()=>{
  if($('summary').hidden)return;
