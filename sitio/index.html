@@ -24,17 +24,11 @@
 <section class="card" id="type" hidden><h2>Elige el tipo de lente</h2><div class="grid three"><button data-group="type" data-value="Monofocal">Monofocal</button><button data-group="type" data-value="Bifocal">Bifocal</button><button data-group="type" data-value="Progresivo">Progresivo</button></div><button id="lensHelp" type="button" class="secondary" aria-haspopup="dialog">No sé, oriéntame</button></section>
 <section class="card" id="treatment" hidden><h2>Tratamientos</h2><p class="hint choiceHint">Puedes combinar uno, dos o los tres.</p><div class="grid"><button data-group="treatment" data-value="Antirreflejante">Antirreflejante</button><button data-group="treatment" data-value="Fotocromático">Fotocromático</button><button data-group="treatment" data-value="Filtro de luz azul">Filtro de luz azul</button><button data-group="treatment" data-value="Sin tratamiento adicional">Sin tratamiento</button></div><button id="treatmentHelp" type="button" class="secondary" aria-haspopup="dialog">No sé, oriéntame</button></section>
 <section class="card" id="recipe" hidden><h2>¿Tienes tu graduación o receta?</h2><div class="grid"><button data-group="recipe" data-value="yes">Tengo receta</button><button data-group="recipe" data-value="help">Necesito orientación</button></div>
-<div id="rx" hidden><strong>Agregar graduación (opcional)</strong><p class="hint">La graduación es opcional. Los valores que anotes no salen de este cotizador.</p><div class="eyes" id="eyes"></div><div id="rxAttachments" style="margin-top:12px">
-<label for="rxFiles"><strong>Adjuntar receta (opcional)</strong></label>
-<p class="hint" id="rxFileHint">Puedes seleccionar fotos o PDF para tenerlos a mano. No se subirán desde este sitio. Si quieres compartirlos, adjúntalos tú en el chat de WhatsApp.</p>
-<input id="rxFiles" type="file" accept="image/*,.pdf,application/pdf" multiple aria-describedby="rxFileHint">
-<p id="rxFileStatus" class="hint" role="status" hidden></p>
-<button id="clearRxFiles" class="secondary" type="button" hidden>Quitar archivos</button>
-</div></div>
+<div id="rx" hidden><strong>Agregar graduación (opcional)</strong><p class="hint">La graduación es opcional. Los valores que anotes no salen de este cotizador.</p><div class="eyes" id="eyes"></div></div>
 </section>
 <section class="card" id="branch" hidden><h2>¿En qué sucursal te atendemos?</h2><div class="grid"><button data-group="branch" data-value="bravo" aria-haspopup="dialog">Plaza Bravo</button><button data-group="branch" data-value="maryn" aria-haspopup="dialog">Plaza Maryn</button></div><p class="hint" id="branchHint" hidden></p></section>
 <section id="reviewActions" hidden><button class="primary" id="review">Ver resumen</button><p id="error" hidden role="alert"></p></section>
-<section class="card" id="summary" tabindex="-1" hidden><h2>Revisa tu solicitud</h2><dl id="details"></dl><button class="primary" id="whatsapp">Abrir WhatsApp</button><p id="simulation" class="ok" role="status" hidden>Si quieres compartir tu receta, adjúntala directamente en el chat de WhatsApp.</p><button class="secondary" id="edit">Editar opciones</button></section>
+<section class="card" id="summary" tabindex="-1" hidden><h2>Revisa tu solicitud</h2><dl id="details"></dl><p id="rxWhatsAppHint" class="hint" hidden>Adjunta tu receta en el chat de WhatsApp para que podamos revisar tu graduación y cotizarte.</p><button class="primary" id="whatsapp" style="margin-top:8px">Abrir WhatsApp</button><button class="secondary" id="edit">Editar opciones</button></section>
 <dialog id="branchGuide" aria-labelledby="branchGuideTitle"><h2 id="branchGuideTitle"></h2>
 <p id="branchAddress"></p>
 <a id="branchMap" class="mapLink" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
@@ -56,4 +50,4 @@
   <div><h3>Sucursales</h3><p><a href="sucursales/plaza-bravo/">Plaza Bravo · Veracruz Centro</a></p><p><a href="sucursales/plaza-maryn/">Plaza Maryn · Boca del Río</a></p></div>
   <div><h3>Redes oficiales</h3><p><a href="https://www.facebook.com/mxoptica" rel="noopener noreferrer" target="_blank">Facebook</a></p><p><a href="https://www.instagram.com/mxoptica/" rel="noopener noreferrer" target="_blank">Instagram</a></p><p><a href="https://www.tiktok.com/@mxoptica" rel="noopener noreferrer" target="_blank">TikTok</a></p></div></div>
   <div class="footer-bottom">© 2026 MX Óptica. Cotizaciones sujetas a verificación de graduación, materiales, tratamiento y disponibilidad. No se cobran pagos en este sitio.</div>
-</div></footer><script src="assets/quote.js?v=20261204" defer></script><script src="assets/analytics.js?v=20261204" defer></script></body></html>
+</div></footer><script src="assets/quote.js?v=20261205-receta" defer></script><script src="assets/analytics.js?v=20261204" defer></script></body></html>

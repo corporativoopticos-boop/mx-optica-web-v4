@@ -29,7 +29,7 @@ for(const [eye,name] of [['od','Ojo derecho (OD)'],['oi','Ojo izquierdo (OI)']])
  for(const [key,label] of choices){const l=document.createElement('label'),inp=document.createElement('input'); l.textContent=label;inp.id=eye+'-'+key;inp.type='text';inp.inputMode=key==='eje'?'numeric':'decimal';inp.autocomplete='off';inp.maxLength=8;l.append(inp);fs.append(l);}
  $('eyes').append(fs);
 }
-function stale(){$('summary').hidden=true;$('simulation').hidden=true;$('error').hidden=true;}
+function stale(){$('summary').hidden=true;$('error').hidden=true;}
 function render(){
  for(const btn of document.querySelectorAll('[data-group]')){const {group,value}=btn.dataset;const on=group==='treatment'?state.treatment.includes(value):state[group]===value;btn.setAttribute('aria-pressed',String(on));}
  $('type').hidden=!state.service;$('treatment').hidden=!state.type;$('recipe').hidden=!state.treatment.length;$('branch').hidden=!state.treatment.length;$('rx').hidden=state.recipe!=='yes'||!state.treatment.length;
@@ -48,8 +48,7 @@ $('review').addEventListener('click',()=>{
  $('details').replaceChildren();
  for(const [k,v] of [['Servicio',state.service],['Lente',state.type],['Tratamientos',state.treatment.join(' · ')],['Receta',({yes:'Tengo receta',help:'Necesito orientación'})[state.recipe]||'Por confirmar']])addRow(k,v);
  if(state.recipe==='yes'){for(const [eye,name] of [['od','Ojo derecho'],['oi','Ojo izquierdo']]){const v=choices.filter(([k])=>k!=='adicion'||['Bifocal','Progresivo'].includes(state.type)).map(([k,l])=>[l,$(eye+'-'+k).value.trim()]).filter(x=>x[1]);if(v.length)addRow(name,v.map(x=>x.join(' ')).join(' · '));}}
- if(state.recipe==='yes'&&rxFiles.length)addRow('Archivos',rxFiles.length+' '+(rxFiles.length===1?'archivo seleccionado':'archivos seleccionados')+' (no enviados)');
- addRow('Sucursal',branchLabels[state.branch]);$('error').hidden=true;$('summary').hidden=false;$('summary').focus();
+ addRow('Sucursal',branchLabels[state.branch]);$('rxWhatsAppHint').hidden=state.recipe!=='yes';$('error').hidden=true;$('summary').hidden=false;$('summary').focus();
 });
 $('whatsapp').addEventListener('click',()=>{
  if($('summary').hidden)return;
@@ -58,25 +57,9 @@ $('whatsapp').addEventListener('click',()=>{
   'Tratamientos: '+state.treatment.join(', '),'Sucursal: '+branchLabels[state.branch]];
  document.dispatchEvent(new CustomEvent('mx:quote-whatsapp'));
  window.open('https://wa.me/522294090925?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer');
- if(state.recipe==='yes')$('simulation').hidden=false;
 });
 $('edit').addEventListener('click',()=>{stale();document.querySelector('#service button').focus()});
 $('eyes').addEventListener('input',stale);
-let rxFiles=[];
-function showRxFiles(message=''){
- const count=rxFiles.length, status=$('rxFileStatus');
- status.textContent=message||(count?count+' '+(count===1?'archivo seleccionado.':'archivos seleccionados.'):'');
- status.hidden=!status.textContent;
- $('clearRxFiles').hidden=!count;
- stale();
-}
-$('rxFiles').addEventListener('change',()=>{
- const picks=[...$('rxFiles').files];
- rxFiles=picks.filter(f=>f.type.startsWith('image/')||f.type==='application/pdf'||/\.(pdf|jpe?g|png|webp|heic|heif)$/i.test(f.name));
- showRxFiles(picks.length!==rxFiles.length?'Elige solo fotos o archivos PDF. Los demás no se agregaron.':'');
-});
-$('clearRxFiles').addEventListener('click',()=>{$('rxFiles').value='';rxFiles=[];showRxFiles();$('rxFiles').focus();});
-
 $('lensHelp').addEventListener('click',()=>$('lensGuide').showModal());
 $('closeLensGuide').addEventListener('click',()=>$('lensGuide').close());
 $('lensGuide').addEventListener('close',()=>$('lensHelp').focus());
